@@ -1,0 +1,592 @@
+/*scroll area*/
+.scroll-area {
+    overflow-y: auto;
+    padding-right: 3px;
+}
+
+.scroll-area::-webkit-scrollbar {
+    -webkit-appearance: none;
+}
+
+.scroll-area::-webkit-scrollbar:vertical {
+    width: 6.5px;
+}
+
+.scroll-area::-webkit-scrollbar:horizontal {
+    height: 6.5px;
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+    border-radius: 50px;
+    border: none;
+    background-color: rgba(0, 0, 0, 0.16);
+}
+
+.scroll-area::-webkit-scrollbar-track {
+    border-radius: 50px;
+    background-color: transparent;
+}
+
+/*scroll area end*/
+/*side menu*/
+.side-menu-wrapper {
+    width: 100px;
+    height: calc(100vh - 76px);
+    z-index: 1050;
+    position: fixed;
+    left: 0;
+    top: 76px;
+    bottom: 0;
+}
+
+.side-fixed-menu-list .nav-link-tab {
+    position: relative;
+    cursor: pointer;
+}
+
+.side-fixed-menu,
+.side-menu-sub-option {
+    left: 0;
+    top: 75px;
+    bottom: 0;
+    width: 100px;
+    height: 100%;
+    z-index: 1;
+    transition: 0.01s ease;
+    background: var(--bg-gray);
+}
+
+.side-menu-sub-option {
+    width: 200px;
+    left: 100px;
+    /* transform: translateX(-200px); */
+    opacity: 1;
+    display: none;
+    z-index: 999;
+    transition: 0.4s ease;
+}
+
+.side-menu-sub-option-details {
+    display: none;
+    height: 100%;
+}
+
+.profile-dropdown {
+    position: fixed !important;
+}
+
+.side-menu-wrapper:hover .side-menu-sub-option {
+    transform: translateX(0);
+    opacity: 1;
+    display: block;
+}
+
+.side-fixed-menu::-webkit-scrollbar,
+.side-menu-sub-option::-webkit-scrollbar {
+    width: 0
+}
+
+.side-fixed-menu-list li:hover .nav-link,
+.side-fixed-menu-list.nav-pills .nav-link.active,
+.side-fixed-menu-list.nav-pills .show>.nav-link {
+    background: transparent;
+}
+
+.side-fixed-menu-list .nav-link-tab {
+    position: relative;
+}
+
+.side-fixed-menu-list .nav-link-tab .svg {
+    background: transparent;
+    display: inline-flex;
+    padding: 3px 15px;
+    border-radius: 30px;
+}
+
+/* Triangle indicator - show on hover only */
+.side-fixed-menu-list .nav-link-tab::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    border-right: 16px solid var(--color-white);
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    transform: translateX(-200px);
+    opacity: 0;
+    display: none;
+    transition: 0.4s ease;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    height: 10px;
+}
+
+/* Show triangle indicator on hover */
+.side-fixed-menu-list .nav-link-tab:hover::after {
+    transform: translateX(0);
+    opacity: 1;
+    display: block;
+}
+
+.side-fixed-menu-list .nav-link-tab.active,
+.side-fixed-menu-list .nav-link-tab:hover,
+.side-fixed-menu-list .nav-link-tab.active span,
+.side-fixed-menu-list .nav-link-tab:hover span {
+    color: var(--color-first) !important;
+}
+
+.side-fixed-menu-list .nav-link-tab:hover .svg,
+.side-fixed-menu-list .nav-link-tab.active .svg {
+    background: var(--color-first)
+}
+
+.side-fixed-menu-list .nav-link-tab:hover svg path,
+.side-fixed-menu-list .nav-link-tab.active svg path {
+    fill: var(--color-white) !important
+}
+
+.side-fixed-menu-list .nav-link-tab .icon-24 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 30px;
+    margin-bottom: 3px;
+}
+
+.side-fixed-menu-list .nav-link-tab.active .icon-24,
+.side-fixed-menu-list .nav-link-tab:hover .icon-24 {
+    font-size: 20px;
+    color: var(--color-white) !important;
+    background-color: var(--color-third) !important;
+}
+
+@media (max-width: 992px) {
+    .side-menu-wrapper {
+        width: 68px;
+    }
+
+    .main-layout-container {
+        padding-left: 68px;
+    }
+}
+
+@media (max-width: 768px) {
+    .side-menu-wrapper {
+        display: none;
+    }
+
+    .main-layout-container {
+        padding-left: 0;
+    }
+}
+
+.create-dropdown .dropdown-box {
+    width: 200px;
+}
+
+/*side menu*/
+
+/* compact Google Ads style rail */
+.side-fixed-menu {
+    padding: 6px 10px 12px;
+}
+
+.side-create {
+    gap: 6px;
+}
+
+.side-create-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    border: 1px solid var(--bg-gray2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.side-create-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
+}
+
+.side-create-btn:focus {
+    outline: none;
+}
+
+.side-create-label {
+    color: var(--color-dark);
+    letter-spacing: 0.01em;
+}
+
+.side-fixed-menu-list .nav-link-tab {
+    align-items: center;
+    gap: 4px;
+}
+
+.side-fixed-menu-list .nav-link-tab .nav-icon-pill {
+    min-width: 54px;
+    height: 36px;
+    border-radius: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.side-fixed-menu-list .nav-link-tab .nav-icon-pill svg path {
+    /* fill: #5f6368; */
+    transition: fill 0.2s ease;
+}
+
+.side-fixed-menu-list .nav-link-tab .menu-label {
+    color: var(--color-dark);
+    letter-spacing: 0.01em;
+}
+
+.side-fixed-menu-list .nav-link-tab.active .nav-icon-pill,
+.side-fixed-menu-list .nav-link-tab:hover .nav-icon-pill {
+    background: var(--color-first);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16);
+}
+
+.side-fixed-menu-list .nav-link-tab.active .nav-icon-pill svg path,
+.side-fixed-menu-list .nav-link-tab:hover .nav-icon-pill svg path {
+    fill: var(--color-white) !important;
+}
+
+.side-fixed-menu-list .nav-link-tab.active .menu-label,
+.side-fixed-menu-list .nav-link-tab:hover .menu-label {
+    color: var(--color-first) !important;
+}
+
+.menu-badge {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 10px;
+    border: 2px solid var(--color-white);
+}
+
+.side-fixed-menu-list .nav-link-tab.active .menu-badge {
+    display: inline-flex;
+}
+
+/*overview menu*/
+.overview-section {
+    width: 100%;
+}
+
+.side-menu-wrapper .overview-section {
+    left: 0
+}
+
+.overview-section .overview-menu {
+    min-height: 48px;
+}
+
+.overview-section .overview-menu {
+    color: var(--color-dark);
+    border: 1px solid transparent !important;
+    border-radius: 30px !important
+}
+
+.overview-section .overview-menu.active {
+    background-color: var(--bg-gray1) !important;
+    color: var(--color-black) !important;
+    border: 1px solid transparent !important;
+}
+
+.overview-section .overview-menu.active:hover {
+    background-color: var(--bg-gray1) !important;
+    border: 1px solid var(--color-first) !important;
+}
+
+.overview-section .overview-menu:hover {
+    background-color: var(--bg-gray1) !important;
+    color: var(--color-black) !important;
+    border: 1px solid var(--color-first) !important;
+}
+
+.overview-section .overview-menu:hover span {
+    color: var(--color-black) !important;
+}
+
+.overview-section .overview-menu.active span,
+.overview-section .overview-menu.active .dropdown-icon {
+    color: var(--color-black) !important;
+}
+
+.overview-section .overview-menu:hover span,
+.overview-section .overview-menu:hover .dropdown-icon {
+    color: var(--color-black) !important;
+}
+
+.overview-section .overview-menu.dropdown-toggle.show {
+    background-color: var(--bg-gray1) !important;
+}
+
+.overview-section .overview-menu.dropdown-toggle.active.show {
+    border: 1px solid transparent !important;
+    border-radius: 30px !important
+}
+
+.overview-section .overview-menu.dropdown-toggle.active.show:hover {
+    border: 1px solid var(--color-first) !important;
+}
+
+.overview-section .overview-menu.dropdown-toggle.show .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+.overview-section .overview-menu.dropdown-toggle.show span {
+    color: var(--color-black) !important;
+}
+
+.overview-section ul.dropdown-menu {
+    position: static !important;
+    border-radius: 0 0 20px 20px !important;
+    background-color: var(--color-white) !important;
+    transform: translate(0, 0) !important;
+}
+
+.overview-section .dropdown:has(.dropdown-menu.show) {
+    background-color: var(--bg-gray1) !important;
+    border-radius: 30px
+}
+
+.overview-section ul.dropdown-menu.show {
+    background-color: var(--bg-gray1) !important;
+}
+
+.overview-section ul.dropdown-menu .dropdown-item .overview-menu {
+    border: 1px solid transparent;
+}
+
+.overview-section>.overview-menu.active:hover,
+.overview-section>.overview-menu.active,
+.overview-section ul.dropdown-menu .dropdown-item .overview-menu.active {
+    background: var(--color-black) !important;
+    color: var(--color-white) !important;
+}
+
+.overview-section ul.dropdown-menu .dropdown-item .overview-menu:hover,
+.overview-section ul.dropdown-menu .dropdown-item.active .overview-menu {
+    border: 1px solid var(--color-dark);
+}
+
+/* Active menu link styling */
+.overview-section .menu-link.active {
+    background: var(--color-black) !important;
+    color: var(--color-white) !important;
+}
+
+/*overview menu end*/
+
+
+/* Hover Menu Panel - Shows on hover (absolute overlay) */
+.slide-menu-panel-wrapper.hover-menu-panel {
+    left: 100px;
+    top: 75px;
+    z-index: 99999;
+    padding-top: 10px;
+    position: fixed;
+    height: calc(100vh - 86px);
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(-100%);
+    pointer-events: none;
+}
+
+/* Hover state - show menu as absolute overlay (no layout shift) */
+.slide-menu-panel-wrapper.hover-menu-panel.hover-show {
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.slide-menu-panel {
+    display: block;
+    width: 260px;
+    height: 100%;
+    max-height: calc(100vh - 86px);
+    background: var(--color-white);
+    overflow-y: auto;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    border-radius: 0 8px 8px 0;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: auto;
+}
+
+/* Show menu on hover (absolute overlay) */
+.slide-menu-panel-wrapper.hover-menu-panel.hover-show .slide-menu-panel {
+    opacity: 1;
+}
+
+/* Click Menu Panel - Only shows on button click, no background */
+.click-menu-panel-wrapper {
+    left: 100px;
+    top: 76px;
+    z-index: 1;
+    padding-top: 10px;
+    position: fixed;
+    height: calc(100vh - 86px);
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(-100%);
+    pointer-events: none;
+}
+
+/* Menu open via button click - uses transform and adjusts layout */
+.click-menu-panel-wrapper.menu-open {
+    transform: translateX(0) !important;
+    pointer-events: auto;
+}
+
+.click-menu-panel {
+    display: block;
+    width: 260px;
+    height: 100%;
+    max-height: calc(100vh - 86px);
+    background: transparent;
+    overflow-y: auto;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: auto;
+}
+
+@media screen and (max-width: 1200px) {
+
+    .click-menu-panel,
+    .slide-menu-panel {
+        width: 240px;
+    }
+
+    .click-menu-panel-wrapper.menu-open {
+        left: 100px;
+    }
+}
+
+/* Show click menu when toggled open via button */
+.click-menu-panel-wrapper.menu-open .click-menu-panel {
+    opacity: 1;
+    display: block;
+}
+
+/* New Left Menu Section End */
+/*================== @media screen ==================*/
+@media screen and (max-width: 1300px) {
+    .overview-section {
+        width: 220px;
+    }
+
+    .slide-menu-panel {
+        width: 240px;
+    }
+}
+
+@media screen and (max-width: 991px) {
+
+    .side-menu-wrapper,
+    .slide-menu-panel-wrapper,
+    .click-menu-panel-wrapper {
+        display: none !important;
+    }
+
+    .main-content-wrapper {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .main-layout-container {
+        padding-top: 76px;
+    }
+
+    .mobile-menu-wrapper {
+        display: block;
+    }
+
+    .filter-bar-section {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    footer {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .overview-section {
+        width: 100%;
+    }
+
+    .slide-menu-panel,
+    .click-menu-panel {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .webContent {
+        padding: 12px !important;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .webContent {
+        padding: 8px !important;
+    }
+
+    .overview-section .overview-menu {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+}
+
+/* Ensure menu button is clickable */
+#menu-btn {
+    cursor: pointer;
+    z-index: 10000;
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+#menu-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Menu open indicator - highlight active menu item */
+.side-fixed-menu-list .nav-link-tab.show-indicator .svg {
+    background: var(--color-first) !important;
+}
+
+.side-fixed-menu-list .nav-link-tab.show-indicator svg path {
+    fill: var(--color-white) !important;
+}
+
+@media screen and (max-width: 767px) {
+    .main-layout-container {
+        padding-top: 76px;
+    }
+
+    .main-content-wrapper {
+        margin-left: 0 !important;
+    }
+}
+
+/*================== @media screen END ==================*/
